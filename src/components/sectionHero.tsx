@@ -66,7 +66,7 @@ const SectionHero: NextPage<SectionHeroProps> = ({
       {/* Section contenu */}
       <div className={`w-full md:w-1/2 flex flex-col justify-center px-6 md:px-10 lg:px-14 py-10 ${contentClassName}`}>
         {typeof title === "string" ? (
-          <h1 className={`text-[#1d1d1f] text-[36px] md:text-[48px] lg:text-[54px] font-medium font-['Patrick-Hand'] leading-[1.2] ${titleClassName}`}>
+          <h1 className={`text-[#1d1d1f] text-[36px] md:text-[48px] lg:text-[54px] font-medium font-['Poppins'] leading-[1.2] ${titleClassName}`}>
             {title}
           </h1>
         ) : (
