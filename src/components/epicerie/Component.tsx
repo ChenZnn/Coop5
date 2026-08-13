@@ -41,8 +41,9 @@ interface ComponentData {
   __component: string;
   title?: string | object;
   description?: string | object;
+  text?: string;
   columns?: { id: number; title: string; description: string | object }[];
-  lien?: { content?: string | object; icon?: any };
+  lien?: { content?: string | object; icon?: any; url?: string };
   Statistiques?: StatItem[];
   Infos?: InfoItem[];
   buttons?: { id: number; title: string; link?: string }[];
@@ -122,14 +123,17 @@ const ContentRenderer = ({ component }: ContentRendererProps) => {
 
       // Vérifier si le bloc a une description
       const hasLink = component.lien?.content;
+      const hasText = component.text;
 
-      // Utiliser SectionTitle si le bloc a une description, sinon SectionTitleDown
-      if (hasLink) {
+      // Utiliser SectionTitle si le bloc a une description ou un lien, sinon SectionTitleDown
+      if (hasLink || hasText) {
         return (
           <DescriptionSection
             key={component.id}
             description={safeString(component.title)}
+            text={component.text != null ? safeString(component.text) : undefined}
             label={component.lien?.content != null ? safeString(component.lien.content) : undefined}
+            linkUrl={component.lien?.url != null ? safeString(component.lien.url) : undefined}
             iconSrc={component.lien?.icon ?? ""}
           />
         );

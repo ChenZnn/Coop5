@@ -2,10 +2,28 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ContentRenderer from "@/components/actus/Component";
 import ProductList from "@/components/actus/productList";
-import { actusContents, articles } from "@/data/actus";
+import { actusContents } from "@/data/actus";
+import { getArticles, mediaUrl } from "@/lib/api";
 
-export default function ActusPage() {
-  const { products, pagination } = articles;
+const FALLBACK_COVER = "/images/actus/image.png";
+
+export default async function ActusPage() {
+  const articles = await getArticles();
+
+  const products = articles.map((article) => ({
+    id: article.slug,
+    image: {
+      src: mediaUrl(article.cover?.url) || FALLBACK_COVER,
+      alt: article.cover?.alternativeText || article.title,
+    },
+    date: new Date(article.publishedAt ?? article.createdAt).toLocaleDateString(
+      "fr-FR",
+      { day: "numeric", month: "long", year: "numeric" }
+    ),
+    title: article.title,
+    description: article.description ?? "",
+    link: `/articles/${article.slug}`,
+  }));
 
   return (
     <div className="bg-white">

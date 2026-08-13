@@ -35,8 +35,9 @@ interface ComponentData {
   __component: string;
   title?: string | object;
   description?: string | object;
+  text?: string;
   columns?: { id: number; title: string; description: string | object }[];
-  lien?: { content?: string | object };
+  lien?: { content?: string | object; url?: string };
   Statistiques?: StatItem[];
   Infos?: InfoItem[];
 }
@@ -175,7 +176,9 @@ const ContentRenderer = ({ component }: ContentRendererProps) => {
         <DescriptionSection
           key={component.id}
           description={safeString(component.title)}
+          text={component.text != null ? safeString(component.text) : undefined}
           label={safeString(component.lien?.content)}
+          linkUrl={component.lien?.url != null ? safeString(component.lien.url) : undefined}
           iconSrc="/images/Brand Assets Imagepeople.png"
         />
       );

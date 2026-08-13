@@ -35,8 +35,9 @@ interface ComponentData {
   __component: string;
   title?: string | object;
   description?: string | object;
+  text?: string;
   columns?: { id: number; title: string; description: string | object }[];
-  lien?: { content?: string | object };
+  lien?: { content?: string | object; url?: string };
   Statistiques?: StatItem[];
   Infos?: InfoItem[];
   buttons?: { id: number; title: string; link?: string }[];
@@ -122,7 +123,9 @@ const ContentRenderer = ({ component }: ContentRendererProps) => {
       return (
         <DescriptionSection
           description={safeString(component.title)}
+          text={component.text != null ? safeString(component.text) : undefined}
           label={component.lien?.content != null ? safeString(component.lien.content) : undefined}
+          linkUrl={component.lien?.url != null ? safeString(component.lien.url) : undefined}
         />
       );
     case "shared.bloc-nos-engagements":

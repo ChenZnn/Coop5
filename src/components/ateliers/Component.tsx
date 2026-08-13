@@ -106,15 +106,7 @@ const ContentRenderer = ({ component }: ContentRendererProps) => {
               title={component.title || ""}
               description={component.subtitle}
               contact={component.description}
-              images={{
-                main: "/images/default-main.jpg", // À adapter selon la structure de ton API
-                secondary: [
-                  "/images/secondary1.jpg",
-                  "/images/secondary2.jpg",
-                  "/images/secondary3.jpg",
-                  "/images/secondary4.jpg",
-                ],
-              }}
+              images={component.images ?? { main: "", secondary: [] }}
             />
           ))}
         </>

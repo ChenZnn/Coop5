@@ -4,7 +4,9 @@ import Image from "next/image";
 
 interface DescriptionSectionProps {
   description: string;
+  text?: string;
   label?: string;
+  linkUrl?: string;
   iconSrc?: string;
   iconAlt?: string;
   iconWidth?: number;
@@ -21,7 +23,9 @@ interface DescriptionSectionProps {
 
 const DescriptionSection: NextPage<DescriptionSectionProps> = ({
   description,
+  text = "",
   label = "",
+  linkUrl = "",
   iconSrc = "",
   iconAlt = "Brand Asset",
   iconWidth = 22.5,
@@ -42,7 +46,7 @@ const DescriptionSection: NextPage<DescriptionSectionProps> = ({
         <div className="self-stretch relative text-base sm:text-xl md:text-2xl lg:text-[24px] leading-relaxed sm:leading-loose md:leading-[34px]">
           {description}
         </div>
-        
+
         {showButton && (
           <button 
             onClick={onButtonClick}
@@ -60,19 +64,36 @@ const DescriptionSection: NextPage<DescriptionSectionProps> = ({
         )}
       </div>
       
-      {/* Section label et icône - toujours 50% sur desktop */}
-      <div className="w-full md:w-1/2 flex flex-row items-center justify-start md:justify-end py-2.5 gap-2 md:pl-4 lg:pl-6">
-        {iconSrc && (
-          <Image
-            className="relative object-cover flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 md:w-auto md:h-auto"
-            alt={iconAlt}
-            src={iconSrc}
-            width={iconWidth}
-            height={iconHeight}
-          />
+      {/* Section texte, label et icône - toujours 50% sur desktop */}
+      <div className="w-full md:w-1/2 flex flex-col items-start md:items-end justify-center gap-2 py-2.5 md:pl-4 lg:pl-6">
+        {text && (
+          <div className="self-stretch relative text-sm sm:text-base md:text-lg leading-relaxed sm:leading-loose text-[#75757a] md:text-right">
+            {text}
+          </div>
         )}
-        <div className="relative text-sm sm:text-base md:text-lg lg:text-[20px] leading-tight sm:leading-normal md:leading-[28px] max-w-full md:max-w-[480px]">
-          {label}
+
+        <div className="w-full flex flex-row items-center justify-start md:justify-end gap-2">
+          {iconSrc && (
+            <Image
+              className="relative object-cover flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 md:w-auto md:h-auto"
+              alt={iconAlt}
+              src={iconSrc}
+              width={iconWidth}
+              height={iconHeight}
+            />
+          )}
+          {linkUrl ? (
+            <a
+              href={linkUrl}
+              className="relative text-sm sm:text-base md:text-lg lg:text-[20px] leading-tight sm:leading-normal md:leading-[28px] max-w-full md:max-w-[480px] underline hover:no-underline"
+            >
+              {label}
+            </a>
+          ) : (
+            <div className="relative text-sm sm:text-base md:text-lg lg:text-[20px] leading-tight sm:leading-normal md:leading-[28px] max-w-full md:max-w-[480px]">
+              {label}
+            </div>
+          )}
         </div>
       </div>
     </div>
