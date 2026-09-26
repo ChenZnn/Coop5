@@ -7,7 +7,6 @@ import CommitmentSection from "./CommitmentSection";
 import SectionTitle from "../sectionTitle";
 import DescriptionSection from "../descriptionSection";
 import FAQ from "../faq";
-import MainContent from "./MainContent";
 import NewsSection from "./newsSection";
 import CommitmentBlock from "./CommitmentBlock";
 import CommitmentImages from "./CommitmentImages";
@@ -122,31 +121,6 @@ const ContentRenderer = ({ component }: ContentRendererProps) => {
           }
         />
       );
-    case "shared.block-services":
-      if (!component.content || !Array.isArray(component.content)) {
-        return null;
-      }
-
-      const textBlocks = {
-          ressourcerie: { title: "", description: "" },
-          epicerie: { title: "", description: "" },
-          animations: { title: "", description: "" },
-          ateliers: { title: "", description: "" },
-          ecolocation: { title: "", description: "" },
-          cafeCantine: { title: "", description: "" },
-        };
-
-      component.content.forEach((item: any, index: number) => {
-        const keys = Object.keys(textBlocks);
-        if (index < keys.length) {
-          textBlocks[keys[index] as keyof typeof textBlocks] = {
-            title: item.title || "",
-            description: item.description || "",
-          };
-        }
-      });
-
-      return <MainContent key={component.id} texts={textBlocks} />;
     case "shared.bloc-description":
       return (
         <SectionTitleDown

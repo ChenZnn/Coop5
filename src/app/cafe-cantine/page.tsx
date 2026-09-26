@@ -42,22 +42,25 @@ export default async function CafeCantinePage() {
 
   // shared.bloc-presentation-2 — bloc spécifique à cette page : fusionne
   // description (title/description/lien) et galerie en un seul bloc.
+  // Ce bloc ne prend qu'une seule description : on utilise la première
+  // de page.descriptionBlocks (bloc "presentation-2" non conçu pour boucler).
+  const [firstDescriptionBlock] = page.descriptionBlocks;
   if (
-    page.descriptionTitle ||
-    page.descriptionText ||
+    firstDescriptionBlock?.title ||
+    firstDescriptionBlock?.text ||
     page.galleryImages.length > 0
   ) {
     cafeCantineContents.push({
       id: blockId++,
       __component: "shared.bloc-presentation-2",
-      title: page.descriptionTitle ?? "",
-      description: page.descriptionText ?? "",
-      link: page.descriptionLinkLabel
+      title: firstDescriptionBlock?.title ?? "",
+      description: firstDescriptionBlock?.text ?? "",
+      link: firstDescriptionBlock?.linkLabel
         ? [
             {
               id: 1,
-              content: page.descriptionLinkLabel,
-              link: page.descriptionLinkUrl ?? "#",
+              content: firstDescriptionBlock.linkLabel,
+              link: firstDescriptionBlock.linkUrl ?? "#",
             },
           ]
         : [],

@@ -166,6 +166,13 @@ export interface PageDocument {
   url: string;
 }
 
+export interface DescriptionBlock {
+  title?: string;
+  text?: string;
+  linkLabel?: string;
+  linkUrl?: string;
+}
+
 export interface Page {
   slug: string;
   name: string;
@@ -174,10 +181,7 @@ export interface Page {
   introTitle: string | null;
   introDescription: string | null;
   introImage: PageImage | null;
-  descriptionTitle: string | null;
-  descriptionText: string | null;
-  descriptionLinkLabel: string | null;
-  descriptionLinkUrl: string | null;
+  descriptionBlocks: DescriptionBlock[];
   faqItems: PageFaqItem[];
   statItems: PageStatItem[];
   engagements: PageEngagement[];

@@ -53,18 +53,18 @@ export default async function AboutPage() {
     });
   }
 
-  // shared.bloc-description
-  if (page.descriptionTitle || page.descriptionText || page.descriptionLinkLabel) {
+  // shared.bloc-description — un bloc par élément de page.descriptionBlocks
+  page.descriptionBlocks.forEach((block) => {
     aboutContents.push({
       id: blockId++,
       __component: "shared.bloc-description",
-      title: page.descriptionTitle ?? "",
-      text: page.descriptionText ?? "",
-      lien: page.descriptionLinkLabel
-        ? { content: page.descriptionLinkLabel, url: page.descriptionLinkUrl ?? undefined }
+      title: block.title ?? "",
+      text: block.text ?? "",
+      lien: block.linkLabel
+        ? { content: block.linkLabel, url: block.linkUrl ?? undefined }
         : undefined,
     });
-  }
+  });
 
   // shared.bloc-statistiques
   if (page.statItems.length > 0) {
